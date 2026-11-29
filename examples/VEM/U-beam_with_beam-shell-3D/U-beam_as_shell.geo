@@ -40,10 +40,15 @@ Extrude {0, 0, l} {
   Curve{1}; Curve{2}; Curve{3}; Layers {Ceil(l / ((b-t/2)/n)) + 1}; Recombine;
 }
 
+//Point(100) = {-11.5, 0, l, 1.0};
+
+Mesh.ElementOrder=p;
 Mesh 2;
 //+
-Physical Surface("shell", 17) = {3, 1, 2, 5, 4};
+Physical Surface("shell", 17) = {1, 2, 3};
 //+
-Physical Curve("support", 18) = {2, 1, 3, 5, 4};
+Physical Curve("support", 18) = {1, 2, 3};
 //+
-Physical Curve("load", 19) = {16, 14, 12, 10, 8};
+Physical Curve("load", 19) = {6, 8, 10};
+//+
+//Physical Point("remote", 20) = {100};
